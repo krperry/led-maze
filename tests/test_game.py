@@ -125,7 +125,7 @@ def test_treasures_and_oil():
 def test_only_seen_cells_are_known():
     run = Run(7, 2)
     assert set(run.view()) == {run.maze.start}
-    way = next(iter(run.maze.open[run.me.at]))
+    way = min(run.maze.open[run.me.at])
     run.go(way)
     assert set(run.view()) == run.me.seen and len(run.me.seen) == 2
     study = Run(7, 2, study=True)
@@ -139,7 +139,7 @@ def test_the_race():
     assert run.walkers[0].at == run.walkers[1].at
     for _ in range(TURN_STEPS):
         assert run.who == 0
-        run.go(next(iter(run.maze.open[run.me.at])))
+        run.go(min(run.maze.open[run.me.at]))
     assert run.who == 1 and not run.go("east")
     for _ in range(100):
         run.update(0.1)
@@ -147,7 +147,9 @@ def test_the_race():
             break
     assert run.who == 0
     assert len(run.view(0)) == len(run.walkers[0].seen)
-    assert run.walkers[1].seen != run.walkers[0].seen
+    assert run.walkers[1].moves and len(run.view(1)) == len(
+        run.walkers[1].seen)
+    assert run.walkers[1].seen is not run.walkers[0].seen
 
 
 def test_the_computer_uses_only_what_it_has_seen():

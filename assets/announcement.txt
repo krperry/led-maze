@@ -1,0 +1,4 @@
+Welcome to LED Maze! Somewhere in here is a hidden way, and only your memory
+can find it. Listen to the clock, choose a side, and beware of the raspberry.
+
+Which way now?

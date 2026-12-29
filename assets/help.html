@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>LED Maze help</title>
+<style>
+:root { color-scheme: light dark; }
+body { max-width: 44rem; margin: 0 auto; padding: 1.5rem;
+       font: 1.125rem/1.6 Arial, Helvetica, sans-serif; }
+h1, h2, h3 { line-height: 1.2; }
+h2 { margin-top: 2.2rem; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+th, td { border: 1px solid; padding: .45rem .7rem; text-align: left;
+         vertical-align: top; }
+li { margin: .4rem 0; }
+</style>
+</head>
+<body>
+<main>
+<h1>LED Maze help</h1>
+<nav aria-labelledby="contents">
+<h2 id="contents">On this page</h2>
+<ul>
+<li><a href="#start">Start</a></li>
+<li><a href="#how-to-play">How to play</a></li>
+<li><a href="#choose-a-game">Choose a game</a></li>
+<li><a href="#how-to-play-the-extended-games">How to play the extended games</a></li>
+<li><a href="#practice">Practice</a></li>
+<li><a href="#settings">Settings</a></li>
+<li><a href="#menus">Menus</a></li>
+<li><a href="#by-ear">Playing LED Maze by ear</a></li>
+</ul>
+</nav>
+<p>Mazes for blind and sighted players. The original games play like Coleco's Amaze-A-Tron of 1978: somewhere in 25 numbered squares there is a hidden way, and you find it by trying, with a clock that ticks and a raspberry for each mistake. All eight programs are here, for one or two players. You can play them entirely by ear, and both kinds of player play the same game by the same rules.</p>
+<p>The extended games are mazes with walls: explore, find keys, hunt treasures, learn a map, or race.</p>
+<p>Play starts the original. To play the newer games, set Game type in the main menu to extended.</p>
+<h2 id="start">Start</h2>
+<p>On Windows, download the installer from the <a href="https://github.com/krperry/led-maze/releases/latest">latest release</a> and run it. You do not need Python or an administrator password. The installer is not signed, so Windows may warn about it. If there is no release yet, run it from the source code.</p>
+<p>To run from the source code, install <a href="https://docs.astral.sh/uv/">uv</a> and use:</p>
+<pre><code>uv run main.py</code></pre>
+<p>It speaks through JAWS, NVDA or another running screen reader, and uses Windows speech if there is none.</p>
+<p>New to the game? Open Help, then Learn the sounds. <a href="#by-ear">ACCESSIBILITY.md</a> teaches the game by ear.</p>
+<h2 id="how-to-play">How to play</h2>
+<p>These play like Coleco's Amaze-A-Tron of 1978. There are 25 squares, 1 to 5 in the top row and 21 to 25 in the bottom row. The handheld hides a way from a start square to a finish square, and you find it by trying.</p>
+<p>First the display shows the start, and then the finish. Space puts your marker there each time. Then a song tells whose turn it is: green or red.</p>
+<p>After the song a clock ticks for ten seconds. Press an arrow to step to the square beside you. If it is the next square of the way, your song plays again and you go on. If not, or if you are late, you hear a raspberry and the turn is over.</p>
+<p>Both players look for the same way, so listen to the other one. The first at the finish wins. Alone, you try to make few mistakes.</p>
+<p>A blind alley is a square that seems right, but nothing goes on from there. Step back to the square before it.</p>
+<p>Back to start: after each mistake you go back to the start with Space, and must remember the way.</p>
+<p>Opposite start: red begins, and each player starts where the other one finishes.</p>
+<table><thead><tr><th scope="col">Key</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row">Arrow keys</th><td>Press the square beside you</td></tr>
+<tr><th scope="row">Space or Enter</th><td>Place a marker, or go back to the start</td></tr>
+<tr><th scope="row">W</th><td>Where you are, and the start and finish</td></tr>
+<tr><th scope="row">T</th><td>The time that is left, and the mistakes</td></tr></tbody></table>
+<p>These keys work in every game:</p>
+<table><thead><tr><th scope="col">Key</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row">R</th><td>What happened last</td></tr>
+<tr><th scope="row">Backspace</th><td>The last message again</td></tr>
+<tr><th scope="row">F1</th><td>What to do now. Press it again for the full help page.</td></tr>
+<tr><th scope="row">Escape</th><td>Stop the game and open the game menu</td></tr></tbody></table>
+<p>The question keys never change the game. The mouse can press the keys and cards in the picture, but is never needed.</p>
+<h2 id="choose-a-game">Choose a game</h2>
+<p>The main menu has Play, Game type, the game, Options, High scores, Settings and Help. The game remembers what you chose, also the next time you start it.</p>
+<p>Game type is original or extended.</p>
+<h3 id="the-original-games">The original games</h3>
+<ul><li><strong>Hidden path, two players:</strong> program 1: take turns, and the first at the finish wins</li>
+<li><strong>Blind alleys, two players:</strong> program 2: some squares seem right and lead nowhere</li>
+<li><strong>Back to start, two players:</strong> program 3: each mistake sends you back</li>
+<li><strong>Blind alleys and back to start, two players:</strong> program 4: both together</li>
+<li><strong>Hidden path alone:</strong> program 5</li>
+<li><strong>Back to start alone:</strong> program 6</li>
+<li><strong>Opposite start, two players:</strong> program 7: each starts where the other one finishes</li>
+<li><strong>Opposite and back to start, two players:</strong> program 8</li></ul>
+<p>Options:</p>
+<ul><li><strong>Time for a move:</strong> 10 seconds; 30 seconds; no limit. At first 10 seconds. In the original: 10 seconds as in 1978, 30 seconds or no limit.</li>
+<li><strong>Red player:</strong> a person; the computer. At first a person. In the original: a person, as in 1978, or the computer.</li>
+<li><strong>Show tried squares:</strong> on or off. At first off. In the original: the picture and W tell which squares beside you were tried. The handheld could not do this.</li></ul>
+<h3 id="the-extended-games">The extended games</h3>
+<ul><li><strong>Explore a maze:</strong> walk to the exit, and only know the cells where you were</li>
+<li><strong>Keys and doors:</strong> three doors, and three keys to find</li>
+<li><strong>Treasure hunt:</strong> bring treasures out before the oil is gone</li>
+<li><strong>Map first:</strong> learn the whole map, then walk without it</li>
+<li><strong>Race:</strong> two players in one maze, and each knows only their own cells</li>
+<li><strong>Maze of the day:</strong> the same maze for everybody on one day</li></ul>
+<p>Options:</p>
+<ul><li><strong>Size:</strong> 5; 7; 9; 12. At first 7. Cells on each side of the new mazes. Only 7 without a time limit counts for the high scores.</li>
+<li><strong>Ways around:</strong> none; some; many. At first some. More openings, so that there is more than one way.</li>
+<li><strong>Time limit:</strong> none; 1 minute; 3 minutes; 5 minutes. At first none. For the new mazes.</li>
+<li><strong>Exit:</strong> told; hidden. At first told. Told, or hidden until you find it.</li>
+<li><strong>Open sides:</strong> words and notes; words; notes. At first words and notes. How you hear them: words, notes or both.</li>
+<li><strong>Other player:</strong> the computer; a person. At first the computer. In the race: the computer or a person.</li>
+<li><strong>Computer speed:</strong> slow; regular; fast. At first regular. How fast the computer moves.</li>
+<li><strong>Practice:</strong> Small maze for practice.</li></ul>
+<h2 id="how-to-play-the-extended-games">How to play the extended games</h2>
+<p>Here you walk through a maze with walls. North is up. Columns are letters from west to east, and rows are numbers from north to south. You start at the west side, and the exit is at the east side.</p>
+<p>Arrow keys walk one cell. After each step you hear the open sides: one note for each, always in the order north, east, south, west. North is the highest note and south the lowest; east is higher than west. The words say the same.</p>
+<p>You know only the cells where you have been, by ear and in the picture. Space tells the open sides again, and which of them you have not walked yet.</p>
+<p>M opens your map: now the arrows only look at cells that you know. M again closes it. H gives a hint, but then the result is not kept. Home, pressed twice, starts the same maze again.</p>
+<p>Keys and doors: a door needs the key with the same name. You pick up keys by walking there. There is always a way.</p>
+<p>Treasure hunt: you have oil for a number of steps. Bring treasures to the exit before it runs out. Farther ones are worth more.</p>
+<p>Map first: you see the whole maze and look at it with the arrows as long as you like. Enter hides it, and then you walk.</p>
+<p>In the race both players walk through the same maze, but each one knows only their own cells. A turn is four steps, or ends at a wall. The maze of the day is the same for everybody.</p>
+<table><thead><tr><th scope="col">Key</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row">Arrow keys</th><td>Walk one cell, or look around on the map</td></tr>
+<tr><th scope="row">Space or Enter</th><td>The open sides</td></tr>
+<tr><th scope="row">M</th><td>Your map, and back</td></tr>
+<tr><th scope="row">W</th><td>Where you and the exit are</td></tr>
+<tr><th scope="row">V</th><td>How many cells you have visited</td></tr>
+<tr><th scope="row">T</th><td>Moves, bumps and time</td></tr>
+<tr><th scope="row">H</th><td>A hint: one step of a good way</td></tr>
+<tr><th scope="row">Home, twice</th><td>The same maze from the start</td></tr></tbody></table>
+<h2 id="practice">Practice</h2>
+<p>Practice is in Options, when Game type is extended.</p>
+<ul><li><strong>Small maze for practice:</strong> five by five cells</li></ul>
+<h2 id="settings">Settings</h2>
+<p>The game remembers your choices and high scores in <code>%APPDATA%\LED Maze</code>.</p>
+<ul><li>Sounds for blind players: on or off. When off, a game has only the game sounds and no speech. Then it plays like the handheld.</li>
+<li>Game sounds: on or off. These are all the other sounds in a game.</li>
+<li>Announcements: full, short or off</li>
+<li>Speakers: stereo or mono</li>
+<li>Volumes: a master volume and one for each kind of sound. Each can be turned off.</li>
+<li>Display: brightness, high contrast, full screen. The window can be any size.</li>
+<li>Opening announcement: on, off, or play it now</li>
+<li>Try the sound device again: if it did not open at the start</li>
+<li>Restore the default settings: asks first</li></ul>
+<p>Settings change what you hear and see. They never make the game easier. Your screen reader sets the volume of the speech.</p>
+<h2 id="menus">Menus</h2>
+<p>Use Up and Down Arrow or Tab, then Enter or Right Arrow. Left Arrow or Escape goes back. The mouse also works. Leaving the window stops the game.</p>
+<h2 id="by-ear">Playing LED Maze by ear</h2>
+<p>You need no sight, no stereo and no fast speech to play. The sounds and the picture show the same game at the same moment. Neither tells more than the other, and playing by ear is not an easier game.</p>
+<h3 id="the-first-game-by-ear">The first game by ear</h3>
+<ol><li>Choose Play. The game says the start square and the finish square. Press Space for each.</li>
+<li>The squares go 1 to 5 in the top row, 6 to 10 in the next, and so on to 25. So Up is five less, Down five more, Left one less and Right one more.</li>
+<li>Wait for the song to end. Then the clock ticks, and you press an arrow. The song again: right, go on. The raspberry: wrong.</li>
+<li>Each square you reach has a tone, high for the top row and low for the bottom row, from its side.</li>
+<li>In the new mazes you hear a note for each open side after every step, always in the order north, east, south, west. North is highest, then east, west, and south is lowest.</li></ol>
+<p>F1 tells you what to do at any time.</p>
+<p>T</p>
+<p>h</p>
+<p>e</p>
+<p>n</p>
+<p>o</p>
+<p>t</p>
+<p>e</p>
+<p>s</p>
+<p>h</p>
+<p>a</p>
+<p>v</p>
+<p>e</p>
+<p>d</p>
+<p>i</p>
+<p>f</p>
+<p>f</p>
+<p>e</p>
+<p>r</p>
+<p>e</p>
+<p>n</p>
+<p>t</p>
+<p>h</p>
+<p>e</p>
+<p>i</p>
+<p>g</p>
+<p>h</p>
+<p>t</p>
+<p>s</p>
+<p>,</p>
+<p>s</p>
+<p>o</p>
+<p>t</p>
+<p>h</p>
+<p>i</p>
+<p>s</p>
+<p>a</p>
+<p>l</p>
+<p>s</p>
+<p>o</p>
+<p>w</p>
+<p>o</p>
+<p>r</p>
+<p>k</p>
+<p>s</p>
+<p>w</p>
+<p>i</p>
+<p>t</p>
+<p>h</p>
+<p>o</p>
+<p>n</p>
+<p>e</p>
+<p>e</p>
+<p>a</p>
+<p>r</p>
+<p>.</p>
+<p>M</p>
+<p>o</p>
+<p>p</p>
+<p>e</p>
+<p>n</p>
+<p>s</p>
+<p>a</p>
+<p>m</p>
+<p>a</p>
+<p>p</p>
+<p>o</p>
+<p>f</p>
+<p>t</p>
+<p>h</p>
+<p>e</p>
+<p>c</p>
+<p>e</p>
+<p>l</p>
+<p>l</p>
+<p>s</p>
+<p>t</p>
+<p>h</p>
+<p>a</p>
+<p>t</p>
+<p>y</p>
+<p>o</p>
+<p>u</p>
+<p>k</p>
+<p>n</p>
+<p>o</p>
+<p>w</p>
+<p>,</p>
+<p>a</p>
+<p>n</p>
+<p>d</p>
+<p>t</p>
+<p>h</p>
+<p>e</p>
+<p>a</p>
+<p>r</p>
+<p>r</p>
+<p>o</p>
+<p>w</p>
+<p>s</p>
+<p>r</p>
+<p>e</p>
+<p>a</p>
+<p>d</p>
+<p>i</p>
+<p>t</p>
+<p>.</p>
+<h3 id="the-sounds">The sounds</h3>
+<p>Learn the sounds, in Help, plays each of them. Sound quiz tests you.</p>
+<table><thead><tr><th scope="col">What it is</th><th scope="col">What you hear</th></tr></thead><tbody><tr><th scope="row">Green's turn</th><td>Five notes that go up</td></tr>
+<tr><th scope="row">Red's turn</th><td>Five notes that go down</td></tr>
+<tr><th scope="row">The clock</th><td>Tick and tock, twice a second</td></tr>
+<tr><th scope="row">A mistake</th><td>A rough raspberry</td></tr>
+<tr><th scope="row">Somebody wins</th><td>A fanfare</td></tr>
+<tr><th scope="row">A square of the original</th><td>A round tone, high for the top row</td></tr>
+<tr><th scope="row">Open sides</th><td>A note for each: north, east, south, west</td></tr>
+<tr><th scope="row">A step</th><td>A thump in a new cell, and a short tap in one you know</td></tr>
+<tr><th scope="row">A wall</th><td>A low knock</td></tr>
+<tr><th scope="row">A locked door</th><td>Two short notes and a low one</td></tr>
+<tr><th scope="row">A door opens</th><td>A click and a rising slide</td></tr>
+<tr><th scope="row">A key</th><td>Two bells</td></tr>
+<tr><th scope="row">A treasure</th><td>Four rising bells</td></tr></tbody></table>
+<h3 id="one-ear-or-one-speaker">One ear or one speaker</h3>
+<p>Nothing depends on a side, so mono and stereo tell you the same.</p>
+<h3 id="braille-and-tactile-displays">Braille and tactile displays</h3>
+<p>Everything that is spoken goes through your screen reader, which can also show it in braille. The question keys give the whole state of the game in words, so a one-line display is enough. No key ever has to be held down. This has not been tried with a Monarch or any other device.</p>
+<h3 id="speech">Speech</h3>
+<p>The game speaks through JAWS, NVDA or another running screen reader, or else Windows speech. Settings, then Announcements, has full, short and off. Off keeps what you must act on. Backspace says the last message again, and R tells what happened before it.</p>
+<h3 id="if-something-is-wrong">If something is wrong</h3>
+<ul><li><strong>No sounds:</strong> open Settings and choose Try the sound device again. Then look at Sounds for blind players, Game sounds and the master volume.</li>
+<li><strong>No speech:</strong> make sure your screen reader is running, and that Sounds for blind players is on.</li>
+<li><strong>One sound hides another:</strong> turn that kind of sound down under Settings, then Volumes.</li>
+<li><strong>Lost in a game:</strong> press Escape. Everything stops, and stays stopped until you go on.</li></ul>
+<h3 id="what-has-not-been-tested">What has not been tested</h3>
+<p>The automatic tests check that sounds and words match the game. When this was written, no blind person had tested version 1.0.0. Nor had it been tried with each screen reader or a braille display, or by a person judging whether the sounds are pleasant and easy to tell apart. Please report what you find at <a href="https://github.com/krperry/led-maze/issues">the project's issues page</a>.</p>
+</main>
+</body>
+</html>

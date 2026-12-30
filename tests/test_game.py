@@ -273,6 +273,15 @@ def test_the_map_tells_only_known_cells(app):
     app.draw()
 
 
+def test_enter_on_the_map_where_nobody_has_been(app):
+    app.start_play("Explore a maze", 5)
+    app.key(pygame.K_m)
+    app.key(pygame.K_RIGHT)
+    assert "not visited" in app.spoken[-1]
+    app.key(pygame.K_RETURN)
+    assert "not visited" in app.spoken[-1] and len(app.spoken) > 2
+
+
 def test_the_same_maze_again(app):
     app.start_play("Explore a maze", 5)
     seed, maze = app.now.seed, app.game.maze.open

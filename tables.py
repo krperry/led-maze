@@ -110,6 +110,9 @@ class PlayMaze(Play):
         elif key in ACT and g.state == STUDY:
             self.cursor = None
             g.begin()
+        elif key in ACT and self.cursor and self.cursor not in g.view():
+            self.app.play("keys", "refused")
+            self.say(f"{name(self.cursor)}, not visited.")
         elif key in ACT:
             self.play_open(self.cursor or g.me.at)
             self.say(self.sides_text(self.cursor or g.me.at, more=True))

@@ -3,6 +3,11 @@
 The version is in `main.py` and `pyproject.toml`, and a test checks that they
 match.
 
+## Not released yet
+
+- Enter on the map no longer ends the program at a cell that nobody has
+  visited
+
 ## 1.0.0, 29 December 2026
 
 The first version. The automatic tests pass, but blind players have not tested

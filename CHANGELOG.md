@@ -5,6 +5,11 @@ match.
 
 ## Not released yet
 
+- Works with a game controller, in the menus and in the games. The part Game
+  controller in the help tells what each button does, and so does Controller
+  buttons in the Help menu. The keyboard works as before.
+- The controller vibrates with what happens in a game. Controller vibration,
+  in Settings, turns that off.
 - Enter on the map no longer ends the program at a cell that nobody has
   visited
 

@@ -180,6 +180,56 @@ Practice is in Options, when Game type is extended.
 
 - **Small maze for practice:** five by five cells
 
+## Game controller
+
+A game controller works as soon as you connect it. You never need one. The
+names are those of an Xbox controller. On a PlayStation controller, A is
+Cross, B is Circle, X is Square and Y is Triangle.
+
+### The original games
+
+| Control | What it does |
+| --- | --- |
+| Directional pad or left stick | Press the square beside you. |
+| A | Place a marker, or go back to the start. |
+| X | Where you are, and the start and finish. |
+| Y | The time that is left, and the mistakes. |
+
+### The mazes with walls
+
+| Control | What it does |
+| --- | --- |
+| Directional pad or left stick | Walk one cell, or look around on the map. |
+| A | The open sides. |
+| B | Your map, and back. |
+| X | Where you and the exit are. |
+| Y | How many cells you have visited. |
+| Left bumper | Moves, bumps and time. |
+| Right bumper | A hint: one step of a good way. |
+| Right stick, up and down | Choose one of these, and press the stick to do it: The same maze from the start. |
+
+### In every game
+
+| Control | What it does |
+| --- | --- |
+| Start | Stop the game and open the game menu, or go on. |
+| Back | What to do now. Press it again for the full help page. |
+| Press the left stick | The last message again. |
+
+### In the menus
+
+| Control | What it does |
+| --- | --- |
+| Directional pad or left stick | Up and down choose a line. Hold it to go on. Left goes back. |
+| A | Choose the line. |
+| B | Go back. |
+| X | The last message again. |
+| Left and right bumper | The first and the last line. |
+| Back | Help. |
+
+The controller vibrates with what happens in the game, if it can. Controller
+vibration, in Settings, turns that on or off for all LED games.
+
 ## Settings
 
 The game remembers your choices and high scores in `%APPDATA%\LED Maze`.
@@ -242,6 +292,8 @@ on Linux and macOS, but that has not been tried.
 - `game.py`: mazes with walls, doors, treasures and the race
 - `handheld.py`: keys, words and sounds of the original
 - `tables.py`: keys, words and sounds of the new mazes
+- `gamepad.py` and `gamepad_keys.py`: game controllers, the same in all LED
+  games
 - `main.py`: the menus, options and high scores
 - `tablesounds.py`: sounds that several games share
 - `players.py`: one running game, and the app around it

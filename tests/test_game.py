@@ -3,7 +3,7 @@ import random
 
 import pygame
 import pytest
-from helpers import make_app, run_for
+from helpers import heard, make_app, run_for
 
 from game import (KEYS, OPPOSITE, STUDY, TURN_STEPS, WALK, WAYS, Maze, Run)
 from main import App
@@ -328,3 +328,24 @@ def test_words_for_doors(app):
     app.key(ARROWS[way])
     run_for(app, 1)
     assert f"needs the {KEYS[door]} key" in app.spoken[-1]
+
+
+def test_the_last_step_of_a_turn_tells_its_openings(tmp_path):
+    """It is the other player's turn then, who has not seen that cell."""
+    for seed in range(12):
+        app = make_app(tmp_path)
+        app.start_play("Race", seed)
+        app.count_in = 0
+        game = app.game
+        for _ in range(TURN_STEPS):
+            way = max(game.maze.open[game.me.at], key=lambda each: (
+                game.maze.beside(game.me.at, each) not in game.me.seen))
+            app.now.game_key(getattr(pygame, {
+                "north": "K_UP", "south": "K_DOWN", "west": "K_LEFT",
+                "east": "K_RIGHT"}[way]))
+        assert game.who == 1 or game.state == "over"
+        if game.state != "over":
+            openings = heard(app, "openings")
+            assert len(openings) == TURN_STEPS
+            assert set(openings[-1][2]) == game.maze.open[game.walkers[0].at]
+            assert "No open side" not in app.message

@@ -12,6 +12,8 @@ match.
   in Settings, turns that off.
 - Enter on the map no longer ends the program at a cell that nobody has
   visited
+- The last step of your turn in a race no longer ends the program at a cell
+  that the other player has not visited
 
 ## 1.0.0, 29 December 2026
 

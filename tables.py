@@ -156,19 +156,23 @@ class PlayMaze(Play):
         self.asked = max(0.0, self.asked - seconds)
 
     # ---- words for cells -------------------------------------------------
-    def ways(self, cell):
-        """Open sides in their order, for a cell that the player knows."""
+    def ways(self, cell, who=None):
+        """Open sides in their order, for a cell that the player knows.
+
+        who is the player who went there. In a race their last step also ends
+        their turn, so it may be the other one's turn already.
+        """
         return tuple(w for w in ("north", "east", "south", "west")
-                     if w in self.game.view().get(cell, ()))
+                     if w in self.game.view(who).get(cell, ()))
 
-    def play_open(self, cell):
+    def play_open(self, cell, who=None):
         if self.app.chosen[SAY] != "words":
-            self.app.play("keys", "openings", self.ways(cell))
+            self.app.play("keys", "openings", self.ways(cell, who))
 
-    def sides_text(self, cell, more=False):
+    def sides_text(self, cell, more=False, who=None):
         g = self.game
         parts = []
-        for way in self.ways(cell):
+        for way in self.ways(cell, who):
             door = g.doors.get((cell, way))
             text = way
             if door is not None and door not in g.mine:
@@ -215,12 +219,13 @@ class PlayMaze(Play):
             return                       # only its steps can be heard
         self.after = 0.1
         words = "" if self.app.chosen[SAY] == "notes" else \
-            self.sides_text(cell)
+            self.sides_text(cell, who=who)
         if cell != g.maze.exit:
-            self.play_open(cell)
+            self.play_open(cell, who)
             self.note(words, log=False)
         self.log.append(f"{way.capitalize()} to {name(cell)}.")
-        self.app.message = f"{name(cell)}. {self.sides_text(cell)}"
+        self.app.message = f"{name(cell)}. " \
+                           + self.sides_text(cell, who=who)
 
     def on_bump(self, who, way):
         self.app.play("arcade", "bump", side=SIDE.get(way, 0))

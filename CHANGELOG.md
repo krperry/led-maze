@@ -3,19 +3,7 @@
 The version is in `main.py` and `pyproject.toml`, and a test checks that they
 match.
 
-## Not released yet
-
-- Works with a game controller, in the menus and in the games. The part Game
-  controller in the help tells what each button does, and so does Controller
-  buttons in the Help menu. The keyboard works as before.
-- The controller vibrates with what happens in a game. Controller vibration,
-  in Settings, turns that off.
-- Enter on the map no longer ends the program at a cell that nobody has
-  visited
-- The last step of your turn in a race no longer ends the program at a cell
-  that the other player has not visited
-
-## 1.0.0, 29 December 2026
+## 1.0.0, 30 December 2026
 
 The first version. The automatic tests pass, but blind players have not tested
 it yet, and their reports are very welcome.
@@ -28,3 +16,10 @@ it yet, and their reports are very welcome.
 - Speech through JAWS, NVDA, other screen readers or Windows
 - Practice, sound lessons and a sound quiz
 - Open source under the MIT License
+- Works with a game controller, in the menus and in the games. The part Game
+  controller in the help tells what each button does, and so does Controller
+  buttons in the Help menu.
+- The controller vibrates with what happens in a game. Controller vibration,
+  in Settings, turns that off.
+- The last step of your turn in a race no longer ends the program at a cell
+  that the other player has not visited
